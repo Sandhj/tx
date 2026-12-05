@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Masuk — LPG Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { touch-action: manipulation; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.login-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1000px;
+  width: 100%;
+  min-height: 560px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
+}
+
+/* ===== LEFT: BRANDING ===== */
+.login-brand {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.login-brand::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -30%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.login-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -20%; left: -10%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.brand-header { position: relative; z-index: 1; }
+.brand-logo {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 40px;
+}
+.brand-icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+.brand-tagline { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+
+.brand-content { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.brand-content h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.brand-content p {
+  font-size: 15px;
+  opacity: 0.85;
+  line-height: 1.6;
+  max-width: 320px;
+}
+.brand-features {
+  display: flex; flex-direction: column; gap: 12px;
+  margin-top: 30px;
+}
+.brand-feature {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; opacity: 0.9;
+}
+.brand-feature .check {
+  width: 20px; height: 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+
+.brand-footer {
+  position: relative; z-index: 1;
+  font-size: 11px; opacity: 0.7;
+  margin-top: 30px;
+}
+
+/* ===== RIGHT: FORM ===== */
+.login-form-side {
+  padding: 50px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.form-header { margin-bottom: 30px; }
+.form-header h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+.form-header p { color: #64748b; font-size: 14px; }
+
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.input-wrapper {
+  position: relative;
+}
+.input-icon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+.form-input {
+  width: 100%;
+  padding: 13px 14px 13px 42px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 16px; /* Prevent iOS zoom */
+  font-family: inherit;
+  font-weight: 500;
+  color: #0f172a;
+  background: #f8fafc;
+  transition: all 0.2s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+.form-input::placeholder { color: #94a3b8; }
+
+.password-toggle {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #94a3b8;
+  padding: 4px;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+}
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30, 64, 175, 0.4); }
+.btn-login:active { transform: translateY(0); }
+.btn-login:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.alert {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+}
+.alert.show { display: flex; }
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.alert-icon { font-size: 16px; flex-shrink: 0; }
+
+.form-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  body { padding: 0; background: white; }
+  .login-wrapper {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .login-brand {
+    padding: 30px 24px 40px;
+    min-height: auto;
+  }
+  .brand-logo { margin-bottom: 20px; }
+  .brand-content h1 { font-size: 24px; }
+  .brand-content p { font-size: 13px; }
+  .brand-features { display: none; }
+  .brand-footer { display: none; }
+  .login-form-side {
+    padding: 30px 24px;
+    flex: 1;
+  }
+  .form-header h2 { font-size: 22px; }
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.login-form-side { animation: slideUp 0.5s ease; }
+.login-brand { animation: slideUp 0.6s ease; }
+</style>
+</head>
+<body>
+
+<div class="login-wrapper">
+  <!-- LEFT: BRANDING -->
+  <div class="login-brand">
+    <div class="brand-header">
+      <div class="brand-logo">
+        <div class="brand-icon">🔥</div>
+        <div>
+          <div class="brand-name">LPG Pro</div>
+          <div class="brand-tagline">Pencatatan Bisnis</div>
+        </div>
+      </div>
+    </div>
+    <div class="brand-content">
+      <h1>Kelola Bisnis LPG Anda dengan Mudah</h1>
+      <p>Sistem pencatatan transaksi profesional untuk memantau pembelian, penjualan, dan arus kas bisnis Anda.</p>
+      <div class="brand-features">
+        <div class="brand-feature"><span class="check">✓</span> Pencatatan Real-time</div>
+        <div class="brand-feature"><span class="check">✓</span> Laporan Otomatis</div>
+        <div class="brand-feature"><span class="check">✓</span> Backup Cloud Aman</div>
+      </div>
+    </div>
+    <div class="brand-footer">© 2026 LPG Pro. All rights reserved.</div>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="login-form-side">
+    <div class="form-header">
+      <h2>Selamat Datang 👋</h2>
+      <p>Silakan masuk untuk melanjutkan</p>
+    </div>
+
+    <div class="alert alert-error" id="alertError">
+      <span class="alert-icon">⚠️</span>
+      <span id="alertText"></span>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" class="form-input" id="username" placeholder="Masukkan username" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" id="password" placeholder="Masukkan password" autocomplete="current-password">
+          <button type="button" class="password-toggle" id="togglePassword">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login" id="btnLogin">Masuk</button>
+    </form>
+
+    <div class="form-footer">
+      Butuh bantuan? Hubungi administrator Anda
+    </div>
+  </div>
+</div>
+
+<script>
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const togglePassword = document.getElementById('togglePassword');
+const alertError = document.getElementById('alertError');
+const alertText = document.getElementById('alertText');
+const btnLogin = document.getElementById('btnLogin');
+
+// Toggle password visibility
+togglePassword.addEventListener('click', function() {
+  const isPassword = passwordInput.type === 'password';
+  passwordInput.type = isPassword ? 'text' : 'password';
+  this.textContent = isPassword ? '🙈' : '👁️';
+});
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  alertError.classList.remove('show');
+  btnLogin.disabled = true;
+  btnLogin.textContent = 'Memproses...';
+
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value;
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      btnLogin.textContent = 'Berhasil! Mengalihkan...';
+      setTimeout(() => window.location.href = '/dashboard', 500);
+    } else {
+      alertText.textContent = data.error || 'Login gagal';
+      alertError.classList.add('show');
+      btnLogin.disabled = false;
+      btnLogin.textContent = 'Masuk';
+    }
+  } catch (err) {
+    alertText.textContent = 'Gagal terhubung ke server';
+    alertError.classList.add('show');
+    btnLogin.disabled = false;
+    btnLogin.textContent = 'Masuk';
+  }
+});
+</script>
+
+</body>
+</html>
